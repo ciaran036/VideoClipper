@@ -1,4 +1,6 @@
-# Video Clipper
+<p align="center"><img src="assets/icon.png" width="96" alt="Video Clipper icon"></p>
+
+<h1 align="center">Video Clipper</h1>
 
 Cut a clip out of a video by typing a start and end time. No video editor, no timeline, no re-exporting.
 

@@ -35,6 +35,7 @@ class MainForm : Form
     public MainForm()
     {
         Text = "Video Clipper";
+        try { Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath!); } catch { }
         Font = new Font("Segoe UI", 10f);
         AutoScaleMode = AutoScaleMode.Font;
         AutoScaleDimensions = new SizeF(7F, 15F);
