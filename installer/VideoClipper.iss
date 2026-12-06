@@ -28,6 +28,7 @@ OutputBaseFilename=VideoClipper-Setup-{#AppVersion}
 [Tasks]
 Name: "desktopicon"; Description: "Create a &desktop shortcut"; Flags: unchecked
 Name: "contextmenu"; Description: "Add ""Clip with Video Clipper"" to the right-click menu of video files"
+Name: "sendto"; Description: "Add Video Clipper to the right-click ""Send to"" menu (works even where the entry above is hidden)"
 
 [Files]
 Source: "..\dist\app\VideoClipper.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -38,6 +39,7 @@ Source: "..\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
 [Icons]
 Name: "{group}\Video Clipper"; Filename: "{app}\VideoClipper.exe"
 Name: "{autodesktop}\Video Clipper"; Filename: "{app}\VideoClipper.exe"; Tasks: desktopicon
+Name: "{sendto}\Video Clipper"; Filename: "{app}\VideoClipper.exe"; Tasks: sendto
 
 [Registry]
 ; Right-click menu for every file Windows treats as video (mp4, mkv, mov, avi, ...).
