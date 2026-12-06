@@ -27,6 +27,7 @@ OutputBaseFilename=VideoClipper-Setup-{#AppVersion}
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a &desktop shortcut"; Flags: unchecked
+Name: "contextmenu"; Description: "Add ""Clip with Video Clipper"" to the right-click menu of video files"
 
 [Files]
 Source: "..\dist\app\VideoClipper.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -37,6 +38,13 @@ Source: "..\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
 [Icons]
 Name: "{group}\Video Clipper"; Filename: "{app}\VideoClipper.exe"
 Name: "{autodesktop}\Video Clipper"; Filename: "{app}\VideoClipper.exe"; Tasks: desktopicon
+
+[Registry]
+; Right-click menu for every file Windows treats as video (mp4, mkv, mov, avi, ...).
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\video\shell\VideoClipper"; ValueType: string; ValueName: ""; ValueData: "Clip with Video Clipper"; Flags: uninsdeletekey; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\video\shell\VideoClipper"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\VideoClipper.exe"""; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\video\shell\VideoClipper"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Single"; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\video\shell\VideoClipper\command"; ValueType: string; ValueName: ""; ValueData: """{app}\VideoClipper.exe"" ""%1"""; Tasks: contextmenu
 
 [Run]
 Filename: "{app}\VideoClipper.exe"; Description: "Launch Video Clipper"; Flags: nowait postinstall skipifsilent

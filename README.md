@@ -23,6 +23,10 @@ Requires 64-bit Windows 10 or 11.
 3. **Mode** - pick how to cut (see below).
 4. Click **Create clip**. The clip is saved next to the original as `<name> - clip 2m42-3m14.mp4`; the original is never touched. **Show in folder** jumps to it.
 
+### Right-click menu
+
+The installer can add **Clip with Video Clipper** to the right-click menu of video files (`.mp4`, `.mkv`, `.mov`, ...). It opens the app with that video already loaded, ready for you to type the times. On Windows 11 it appears under **Show more options** (or press `Shift+F10`). You can untick it during setup; uninstalling removes it.
+
 ### Modes
 
 | Mode | What it does | Use it when |

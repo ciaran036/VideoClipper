@@ -5,10 +5,12 @@ using System.Text.RegularExpressions;
 static class Program
 {
     [STAThread]
-    static void Main()
+    static void Main(string[] args)
     {
         ApplicationConfiguration.Initialize();
-        Application.Run(new MainForm());
+        // A video path can be passed on the command line (used by the right-click menu).
+        var initial = args.FirstOrDefault(a => File.Exists(a));
+        Application.Run(new MainForm(initial));
     }
 }
 
@@ -32,8 +34,10 @@ class MainForm : Form
     Process? proc;
     bool cancelled;
 
-    public MainForm()
+    public MainForm(string? initialPath = null)
     {
+        if (initialPath != null)
+            Shown += async (_, _) => { pathBox.Text = initialPath; await ProbeAsync(); startBox.Focus(); startBox.SelectAll(); };
         Text = "Video Clipper";
         try { Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath!); } catch { }
         Font = new Font("Segoe UI", 10f);
